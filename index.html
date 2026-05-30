@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Razonamiento Verbal | Ana Choquehuanca</title>
+    <meta name="description" content="Página web educativa interactiva de Razonamiento Verbal diseñada para potenciar las habilidades de lectura crítica, análisis semántico y comprensión lectora.">
+    
+    <!-- Google Fonts: Importando tipografías modernas y premium para lectura académica -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================================
+           1. SISTEMA DE VARIABLES DE DISEÑO (Academic Concentration Palette)
+           ========================================================================== */
+        :root {
+            /* Colores de enfoque intelectual */
+            --primary: #1e3a8a;          /* Azul marino profundo (Concentración) */
+            --primary-light: #2563eb;    /* Azul vivo para interacciones principales */
+            --secondary: #0d9488;        /* Verde azulado/teal (Calma cognitiva) */
+            --accent: #ca8a04;           /* Ocre dorado para énfasis (Beige oscuro) */
+            --bg-gradient: linear-gradient(135deg, #f0f4f8 0%, #f8fafc 50%, #fbf9f4 100%); /* Mix azulado, gris claro y beige */
+            --card-bg: rgba(255, 255, 255, 0.94);
+            --accent-warm: #fcfbf8;      /* Fondo beige papel de alta calidad */
+            --border: rgba(226, 232, 240, 0.8);
+            --border-hover: rgba(37, 99, 235, 0.25);
+            
+            /* Tipografía */
+            --font-heading: 'Plus Jakarta Sans', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+            
+            /* Texto */
+            --text-main: #0f172a;        /* Slate 900 */
+            --text-muted: #475569;       /* Slate 600 */
+            
+            /* Efectos */
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.03);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Reset general y tipografía base */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-heading);
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 2rem 1rem;
+            }
+        }
+
+        /* ==========================================================================
+           2. CONTENEDOR PRINCIPAL Y DISEÑO GRID
+           ========================================================================== */
+        .app-container {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            max-width: 1200px;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+            padding: 4rem;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @media (max-width: 992px) {
+            .app-container {
+                padding: 2.5rem 1.75rem;
+                gap: 2.5rem;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ==========================================================================
+           3. ENCABEZADO PRINCIPAL (<h1>) Y BADGES
+           ========================================================================== */
+        .header-area {
+            border-bottom: 2px dashed rgba(226, 232, 240, 1);
+            padding-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: -0.03em;
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            flex-wrap: wrap;
+        }
+
+        h1 .book-icon {
+            font-size: 2.75rem;
+            filter: drop-shadow(0 4px 6px rgba(30, 58, 138, 0.15));
+            animation: floatIcon 3s ease-in-out infinite;
+        }
+
+        @keyframes floatIcon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* Badge elegante para la identificación de la Docente Ana Choquehuanca */
+        .teacher-badge {
+            font-size: 0.95rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--secondary) 0%, #0f766e 100%);
+            color: #ffffff;
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            box-shadow: 0 4px 12px rgba(13, 148, 136, 0.2);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .teacher-badge::before {
+            content: '👩‍🏫';
+        }
+
+        .teacher-badge:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(13, 148, 136, 0.35);
+        }
+
+        /* ==========================================================================
+           4. LAYOUT DE PRESENTACIÓN (2 columnas)
+           ========================================================================== */
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            gap: 3.5rem;
+            align-items: start;
+        }
+
+        @media (max-width: 992px) {
+            .grid-layout {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+        }
+
+        .content-column {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* ==========================================================================
+           5. PÁRRAFO INTRODUCTORIO Y CONTENIDO TEXTUAL
+           ========================================================================== */
+        .intro-text {
+            font-size: 1.125rem;
+            color: #334155;
+            line-height: 1.75;
+            position: relative;
+            padding-left: 1.5rem;
+            border-left: 4px solid var(--primary-light);
+            font-family: var(--font-heading);
+            font-weight: 450;
+            text-align: justify;
+        }
+
+        .intro-text strong {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* ==========================================================================
+           6. LISTA ORDENADA (<ol>) CON OBJETIVOS INTERACTIVOS (WOW Factor)
+           ========================================================================== */
+        .objectives-container {
+            background: var(--accent-warm);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            border-radius: var(--radius-md);
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .objectives-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .objectives-title::before {
+            content: '🎯';
+            font-size: 1.4rem;
+        }
+
+        ol.objectives-list {
+            list-style: none;
+            counter-reset: o-counter;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        ol.objectives-list li {
+            counter-increment: o-counter;
+            position: relative;
+            padding-left: 3.5rem;
+            padding-top: 0.2rem;
+            padding-bottom: 0.2rem;
+            cursor: pointer;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+        }
+
+        ol.objectives-list li:hover {
+            background: rgba(37, 99, 235, 0.03);
+            padding-left: 3.75rem;
+        }
+
+        ol.objectives-list li::before {
+            content: "0" counter(o-counter);
+            position: absolute;
+            left: 0.25rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 2.25rem;
+            height: 2.25rem;
+            background: rgba(37, 99, 235, 0.08);
+            color: var(--primary-light);
+            font-weight: 800;
+            font-size: 0.9rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(37, 99, 235, 0.15);
+            transition: var(--transition);
+        }
+
+        ol.objectives-list li:hover::before {
+            background: var(--primary-light);
+            color: #ffffff;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        ol.objectives-list li strong {
+            display: block;
+            font-size: 1.05rem;
+            color: #0f172a;
+            margin-bottom: 0.25rem;
+            font-weight: 700;
+        }
+
+        ol.objectives-list li p {
+            font-size: 0.925rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Estilo de Completado para la lista interactiva */
+        ol.objectives-list li.completed strong {
+            text-decoration: line-through;
+            color: var(--text-muted);
+            opacity: 0.6;
+        }
+
+        ol.objectives-list li.completed p {
+            opacity: 0.5;
+        }
+
+        ol.objectives-list li.completed::before {
+            content: '✓';
+            background: #10b981;
+            color: #ffffff;
+            border-color: #10b981;
+            box-shadow: 0 0 8px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Barra de Progreso Dinámica */
+        .progress-container {
+            margin-top: 1.75rem;
+            background: #e2e8f0;
+            border-radius: 20px;
+            height: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, var(--secondary) 0%, var(--primary-light) 100%);
+            width: 0%;
+            height: 100%;
+            border-radius: 20px;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .progress-text {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-top: 0.6rem;
+            display: flex;
+            justify-content: space-between;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* ==========================================================================
+           7. IMAGEN DE REFERENCIA CON ESTILO POLAROID PREMIUM
+           ========================================================================== */
+        .visual-column {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+        }
+
+        .image-card {
+            background: #ffffff;
+            padding: 1rem 1rem 1.5rem 1rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            transition: var(--transition);
+            width: 100%;
+            max-width: 440px;
+        }
+
+        .image-card:hover {
+            transform: translateY(-8px) rotate(0.5deg);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--border-hover);
+        }
+
+        .image-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: calc(var(--radius-md) - 6px);
+            object-fit: cover;
+            aspect-ratio: 4/3;
+            transition: var(--transition);
+        }
+
+        .image-card:hover img {
+            filter: saturate(1.05);
+        }
+
+        .image-caption {
+            margin-top: 1.25rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-align: center;
+            font-style: italic;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            font-weight: 500;
+        }
+
+        .image-caption::before {
+            content: '📖';
+        }
+
+        /* ==========================================================================
+           8. SECCIÓN DE RECURSOS Y ACTIVIDADES INTERACTIVAS (GRID DE TARJETAS)
+           ========================================================================== */
+        .resources-section {
+            border-top: 2px dashed rgba(226, 232, 240, 1);
+            padding-top: 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: -0.02em;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .section-title span {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--primary-light);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 992px) {
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .resource-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--radius-md);
+            padding: 2rem 1.75rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.25rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .resource-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary-light);
+        }
+
+        .resource-card:nth-child(2)::before {
+            background: var(--secondary);
+        }
+
+        .resource-card:nth-child(3)::before {
+            background: var(--accent);
+        }
+
+        .resource-card:nth-child(4)::before {
+            background: #ef4444;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: rgba(37, 99, 235, 0.25);
+        }
+
+        .resource-badge {
+            align-self: flex-start;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.3rem 0.85rem;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .badge-presentation {
+            background: rgba(37, 99, 235, 0.08);
+            color: var(--primary-light);
+        }
+
+        .badge-wordwall {
+            background: rgba(13, 148, 136, 0.08);
+            color: var(--secondary);
+        }
+
+        .badge-liveworksheets {
+            background: rgba(202, 138, 4, 0.08);
+            color: var(--accent);
+        }
+
+        .badge-youtube {
+            background: rgba(239, 68, 68, 0.08);
+            color: #ef4444;
+        }
+
+        .resource-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #0f172a;
+            line-height: 1.3;
+        }
+
+        .resource-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+            flex-grow: 1;
+        }
+
+        .btn-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.85rem 1.25rem;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.925rem;
+            text-decoration: none;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .btn-presentation {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .btn-presentation:hover {
+            background: var(--primary-light);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn-wordwall {
+            background: var(--secondary);
+            color: #ffffff;
+        }
+
+        .btn-wordwall:hover {
+            background: #0f766e;
+            box-shadow: 0 4px 12px rgba(13, 148, 136, 0.2);
+        }
+
+        .btn-liveworksheets {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        .btn-liveworksheets:hover {
+            background: #a16207;
+            box-shadow: 0 4px 12px rgba(202, 138, 4, 0.2);
+        }
+
+        .btn-youtube {
+            background: #ef4444;
+            color: #ffffff;
+        }
+
+        .btn-youtube:hover {
+            background: #dc2626;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+        }
+
+        .btn-link::after {
+            content: '↗';
+            font-size: 0.9rem;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+
+        .btn-link:hover::after {
+            transform: translate(2px, -2px);
+        }
+
+        /* ==========================================================================
+           9. IFRAME EMBED EN CONTENEDOR ACADÉMICO (Educaplay)
+           ========================================================================== */
+        .iframe-section {
+            background: var(--accent-warm);
+            border: 1px solid rgba(226, 232, 240, 1);
+            border-radius: var(--radius-md);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+            position: relative;
+        }
+
+        .iframe-header {
+            text-align: center;
+            max-width: 650px;
+        }
+
+        .iframe-header h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .iframe-header p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .iframe-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 795px;
+            aspect-ratio: 795 / 690;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(226, 232, 240, 1);
+            background: #ffffff;
+        }
+
+        .iframe-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        @media (max-width: 768px) {
+            .iframe-section {
+                padding: 1.5rem;
+            }
+        }
+
+        .btn-iframe-external {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.9rem 1.75rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-iframe-external:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+        }
+
+        .btn-iframe-external::after {
+            content: '🎮';
+            font-size: 1rem;
+        }
+
+        /* ==========================================================================
+           10. PIE DE PÁGINA
+           ========================================================================== */
+        footer {
+            border-top: 1px solid rgba(226, 232, 240, 1);
+            padding-top: 2rem;
+            margin-top: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        footer .academic-year {
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--primary-light);
+        }
+
+        /* Contenedores premium para hipervínculos con imágenes de referencia y textos de anclaje */
+        .resource-link-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            text-decoration: none;
+            margin-top: auto;
+        }
+
+        .resource-preview-img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            transition: var(--transition);
+        }
+
+        .resource-link-wrapper:hover .resource-preview-img {
+            transform: scale(1.03);
+            border-color: var(--primary-light);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+        }
+
+        /* Enlace de Educaplay con miniatura integrada */
+        .iframe-link-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.25rem;
+            text-decoration: none;
+            width: 100%;
+            max-width: 400px;
+            margin-top: 1rem;
+        }
+
+        .iframe-preview-img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .iframe-link-container:hover .iframe-preview-img {
+            transform: scale(1.03);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary-light);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- ==========================================
+             1. ENCABEZADO PRINCIPAL (<h1>) CON BADGE DE DOCENTE
+             ========================================== -->
+        <header class="header-area">
+            <h1>
+                <span style="display: inline-flex; align-items: center; gap: 0.85rem;">
+                    <span class="book-icon">📖</span>
+                    Razonamiento Verbal
+                </span>
+                <span class="teacher-badge" id="docent-identity">Docente: Ana Choquehuanca</span>
+            </h1>
+        </header>
+
+        <!-- LAYOUT CENTRAL DE DOS COLUMNAS -->
+        <main class="grid-layout">
+            
+            <div class="content-column">
+                
+                <!-- ==========================================
+                     2. PÁRRAFO INTRODUCTORIO (<p>)
+                     ========================================== -->
+                <section class="intro-section" aria-label="Introducción al Curso">
+                    <p class="intro-text" id="introductory-paragraph">
+                        ¡Te damos la bienvenida a tu portal de aprendizaje! Esta plataforma interactiva ha sido estructurada con el propósito fundamental de <strong>desarrollar y consolidar tus habilidades de razonamiento verbal, pensamiento crítico, análisis semántico y comprensión lectora</strong> de nivel avanzado. El dominio del razonamiento verbal no se limita a asimilar vocabulario aislado, sino a descifrar las intenciones implícitas del autor, tejer conexiones lógicas complejas entre conceptos e interpretar de manera crítica cada lectura. Cada texto representa un nuevo desafío cognitivo y un peldaño más hacia la excelencia de tu expresión y capacidad analítica académica.
+                    </p>
+                </section>
+
+                <!-- ==========================================
+                     3. LISTA ORDENADA DE OBJETIVOS PERSONALES (<ol>)
+                     ========================================== -->
+                <section class="objectives-container" aria-label="Objetivos de aprendizaje">
+                    <h2 class="objectives-title">Mis Objetivos de Aprendizaje</h2>
+                    <ol class="objectives-list" id="learning-objectives">
+                        <li onclick="toggleObjective(this)">
+                            <strong>Identificar ideas principales</strong>
+                            <p>Aprender a discernir con absoluta precisión el núcleo temático central y la tesis del texto, diferenciándolos de los datos complementarios o detalles de soporte.</p>
+                        </li>
+                        <li onclick="toggleObjective(this)">
+                            <strong>Deducir el significado por contexto</strong>
+                            <p>Desarrollar la agilidad cognitiva de inferir el significado exacto de vocablos complejos o desconocidos mediante las pistas semánticas y sintácticas del entorno.</p>
+                        </li>
+                        <li onclick="toggleObjective(this)">
+                            <strong>Sintetizar y reconstruir información</strong>
+                            <p>Adquirir la destreza de condensar lecturas extensas de manera estructurada, asimilando y comunicando los conceptos clave con rigor y claridad.</p>
+                        </li>
+                    </ol>
+                    
+                    <!-- Barra de progreso interactiva (WOW Factor) -->
+                    <div class="progress-container">
+                        <div class="progress-bar" id="progress-indicator"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span>Progreso de Objetivos</span>
+                        <span id="progress-percentage">0% Completado</span>
+                    </div>
+                </section>
+                
+            </div>
+
+            <!-- COLUMNA VISUAL CON LA IMAGEN DE REFERENCIA -->
+            <div class="visual-column">
+                
+                <!-- ==========================================
+                     4. IMAGEN DE REFERENCIA (<img>) CON MARCO POLAROID
+                     ========================================== -->
+                <figure class="image-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/2/2c/Flipping_book.gif" 
+                         alt="Ilustración animada en formato GIF que muestra las páginas de un libro antiguo pasando de forma continua y fluida, simbolizando el aprendizaje activo, la lectura reflexiva y el fluir continuo del conocimiento en el curso." 
+                         id="reference-image" 
+                         loading="lazy">
+                    <figcaption class="image-caption">Fomentando el análisis analítico y el hábito de la lectura reflexiva</figcaption>
+                </figure>
+                
+            </div>
+            
+        </main>
+
+        <!-- ==========================================
+             5. SECCIÓN DE RECURSOS EXTERNOS E INTERACTIVOS (<a> y <iframe>)
+             ========================================== -->
+        <section class="resources-section" aria-label="Actividades y Recursos">
+            <h2 class="section-title">
+                <span>Plataformas de Trabajo</span>
+                Recursos Académicos Interactivos
+            </h2>
+            
+            <!-- Grid con los Hipervínculos a Actividades -->
+            <div class="resources-grid">
+                
+                <!-- Tarjeta 1: Presentación Wayground -->
+                <article class="resource-card">
+                    <div>
+                        <span class="resource-badge badge-presentation">💡 Presentación</span>
+                    </div>
+                    <h3>Diapositivas de Estudio</h3>
+                    <p>Accede a la presentación interactiva del tema diseñada para repasar los conceptos fundamentales de semántica y analogías lingüísticas en clase.</p>
+                    <a href="https://wayground.com/embed/presentation/618fcacfef276a001d39e0d8" 
+                       target="_blank" 
+                       rel="noopener noreferrer" 
+                       class="resource-link-wrapper">
+                       <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400" 
+                            alt="Miniatura interactiva de las Diapositivas de Estudio del curso en Wayground" 
+                            class="resource-preview-img">
+                       <span class="btn-link btn-presentation">Ver Presentación</span>
+                    </a>
+                </article>
+
+                <!-- Tarjeta 2: Actividad Wordwall -->
+                <article class="resource-card">
+                    <div>
+                        <span class="resource-badge badge-wordwall">⚡ Wordwall</span>
+                    </div>
+                    <h3>Práctica de Comprensión</h3>
+                    <p>Evalúa tu rapidez de análisis lingüístico resolviendo este cuestionario dinámico y sube al podio de mejores puntuaciones escolares.</p>
+                    <a href="https://wordwall.net/es/resource/76433599" 
+                       target="_blank" 
+                       rel="noopener noreferrer" 
+                       class="resource-link-wrapper">
+                       <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400" 
+                            alt="Miniatura interactiva de la Práctica de Comprensión en Wordwall" 
+                            class="resource-preview-img">
+                       <span class="btn-link btn-wordwall">Iniciar Cuestionario</span>
+                    </a>
+                </article>
+
+                <!-- Tarjeta 3: Ficha Ejercicios Liveworksheets -->
+                <article class="resource-card">
+                    <div>
+                        <span class="resource-badge badge-liveworksheets">📝 Ficha de Trabajo</span>
+                    </div>
+                    <h3>Ficha de Ejercicios</h3>
+                    <p>Completa la hoja de trabajo digital en la plataforma de Liveworksheets para aplicar lo aprendido sobre relaciones conceptuales de sinonimia y antonimia.</p>
+                    <a href="https://www.liveworksheets.com/worksheet/es/lengua-castellana/249698" 
+                       target="_blank" 
+                       rel="noopener noreferrer" 
+                       class="resource-link-wrapper">
+                       <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=400" 
+                            alt="Miniatura interactiva de la Ficha de Ejercicios de sinonimia y antonimia en Liveworksheets" 
+                            class="resource-preview-img">
+                       <span class="btn-link btn-liveworksheets">Resolver Ficha</span>
+                    </a>
+                </article>
+
+                <!-- Tarjeta 4: Video de YouTube -->
+                <article class="resource-card">
+                    <div>
+                        <span class="resource-badge badge-youtube">🎥 Video Clase</span>
+                    </div>
+                    <h3>Clase de Reforzamiento</h3>
+                    <p>Visualiza esta excelente clase audiovisual sobre estrategias clave de Razonamiento Verbal y métodos prácticos para resolver textos y analogías.</p>
+                    <a href="https://youtu.be/wQkS_9Vku6E?si=oHtLKxrvX5-4J1VG" 
+                       target="_blank" 
+                       rel="noopener noreferrer" 
+                       class="resource-link-wrapper">
+                       <img src="https://images.unsplash.com/photo-1536240478700-b869070f9279?w=400" 
+                            alt="Miniatura interactiva de la Clase de Reforzamiento de Razonamiento Verbal en YouTube" 
+                            class="resource-preview-img">
+                       <span class="btn-link btn-youtube">Ver Video Tutorial</span>
+                    </a>
+                </article>
+                
+            </div>
+
+            <!-- Contenedor del Iframe y Enlace para Educaplay -->
+            <div class="iframe-section">
+                <div class="iframe-header">
+                    <h3>🎮 Juego Interactiva de Vocabulario</h3>
+                    <p>Pon a prueba tu agudeza mental en la asociación semántica completando este crucigrama educativo. Resuelve en el menor tiempo posible y consolida tu léxico formal.</p>
+                </div>
+                
+                <!-- Iframe Incrustado de Educaplay -->
+                <div class="iframe-wrapper">
+                    <iframe allow="fullscreen; autoplay; allow-top-navigation-by-user-activation" 
+                            allowfullscreen 
+                            src="https://www.educaplay.com/game/25890339-vocabulario.html" 
+                            title="Juego de vocabulario interactivo en Educaplay para razonamiento verbal"
+                            loading="lazy">
+                    </iframe>
+                </div>
+                
+                <!-- Hipervínculo funcional alternativo con imagen y texto de anclaje claro -->
+                <a href="https://www.educaplay.com/game/25890339-vocabulario.html" 
+                   target="_blank" 
+                   rel="noopener noreferrer" 
+                   class="iframe-link-container">
+                   <img src="https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?w=400" 
+                        alt="Miniatura interactiva del crucigrama de vocabulario de Educaplay" 
+                        class="iframe-preview-img">
+                   <span class="btn-iframe-external">Abrir Juego en Educaplay (Pantalla Completa)</span>
+                </a>
+            </div>
+            
+        </section>
+
+        <!-- PIE DE PÁGINA -->
+        <footer>
+            <span>© 2026 Antigravity Premium Educational Platform</span>
+            <span class="academic-year">Curso Académico de Secundaria</span>
+        </footer>
+        
+    </div>
+
+    <!-- ==========================================
+         11. MOTOR DE INTERACTIVIDAD (JAVASCRIPT)
+         ========================================== -->
+    <script>
+        // Función interactiva para marcar objetivos de aprendizaje como completados
+        function toggleObjective(listItem) {
+            listItem.classList.toggle('completed');
+            updateProgressBar();
+        }
+
+        // Calcula el progreso porcentual y actualiza la barra de progreso
+        function updateProgressBar() {
+            const listItems = document.querySelectorAll('.objectives-list li');
+            const completedItems = document.querySelectorAll('.objectives-list li.completed');
+            
+            const total = listItems.length;
+            const completed = completedItems.length;
+            
+            const percentage = total > 0 ? Math.round((completed / total) * 100) : 0;
+            
+            // Animación de la barra y texto
+            const bar = document.getElementById('progress-indicator');
+            const text = document.getElementById('progress-percentage');
+            
+            bar.style.width = percentage + '%';
+            text.innerText = percentage + '% Completado';
+            
+            // Añadir animación sutil al completar todo
+            if (percentage === 100) {
+                text.style.color = '#10b981';
+            } else {
+                text.style.color = 'var(--text-muted)';
+            }
+        }
+    </script>
+</body>
+</html>
